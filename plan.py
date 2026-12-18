@@ -13,7 +13,7 @@ def plan(jour: str) -> dict:
     sujets = L['sujets']
     sujet = sujets[n % len(sujets)]  # tour complet des sujets avant de répéter
     theme = sujet.get('theme') or rng.choice(['light', 'dark'])
-    mode = {'survie': 'survie', 'niveau_dur': str(rng.choice([7, 8, 9])), 'niveau': str(rng.choice([2, 3, 4, 5, 6]))}[sujet['mode']]
+    mode = {'survie': 'survie', 'niveau_dur': str(rng.choice([7, 8, 9])), 'niveau': str(rng.choice([4, 5, 6, 7]))}[sujet['mode']]
     tags = rng.sample(L['hashtags'], 4)
     fin = rng.choice(L['fins_de_texte'])
     texte = f"{sujet['texte']} {fin}"
