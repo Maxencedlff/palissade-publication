@@ -1,0 +1,24 @@
+{
+  "_regles": "Vrai gameplay seulement. Jamais le nom d'un autre jeu ni d'un éditeur. Pas de faux record, pas de faux joueurs. 3 à 5 hashtags. Pas de lien : « bientôt sur iPhone ».",
+  "fin": "Palissade · bientôt sur iPhone",
+  "hashtags": ["#jeumobile", "#towerdefense", "#indiegame", "#iphone", "#jeuvideo", "#gamedev", "#strategie"],
+  "sujets": [
+    {"id": "eboulis", "accroche": "Un seul éboulis. Choisis bien.", "texte": "La horde déborde, ta jauge est pleine… tu le lâches maintenant ou tu attends ?", "mode": "niveau", "moment": "power"},
+    {"id": "pubs", "accroche": "Le jeu des pubs. Mais en vrai.", "texte": "Tu as vu ces pubs de jeux où on défend un mur contre des hordes, et le jeu n'était jamais celui de la pub ? Celui-là existe vraiment.", "mode": "niveau", "moment": "power"},
+    {"id": "survie", "accroche": "Survie : jusqu'où tu tiens ?", "texte": "Mode survie : les vagues ne s'arrêtent jamais, et chacune est plus dure que la précédente.", "mode": "survie", "moment": "wave"},
+    {"id": "fusion", "accroche": "3 soldats → 1 bien plus fort", "texte": "Trois soldats identiques dans un couloir fusionnent en un seul, deux fois plus rapide. Tu fusionnes ou tu remplis les couloirs ?", "mode": "niveau", "moment": "merge"},
+    {"id": "couloirs", "accroche": "3 couloirs. 1 palissade.", "texte": "Trois couloirs, une palissade, des hordes. Où tu places tes défenseurs ?", "mode": "niveau", "moment": "debut"},
+    {"id": "caillou", "accroche": "Ton doigt aussi se bat.", "texte": "Chaque fois que tu touches un ennemi, tu lui lances un caillou. Les soldats tirent, toi tu vises.", "mode": "niveau", "moment": "debut"},
+    {"id": "serie", "accroche": "Série de 100. L'or pleut.", "texte": "Enchaîne les ennemis sans en laisser passer : la série monte, et l'or avec.", "mode": "niveau", "moment": "combo"},
+    {"id": "horde", "accroche": "Ils sont combien, là ?", "texte": "Une vague, puis une plus grosse. La palissade tient encore… pour l'instant.", "mode": "niveau", "moment": "wave"},
+    {"id": "ogre", "accroche": "La dernière vague a un ogre.", "texte": "Les derniers niveaux finissent par un ogre. Il encaisse tout. Ton plan ?", "mode": "niveau_dur", "moment": "wave"},
+    {"id": "renfort", "accroche": "Entre deux vagues : 1 renfort sur 3", "texte": "Après chaque vague, tu choisis un renfort parmi trois. Frondes lourdes, tambour de guerre, volontaires… lequel tu prends ?", "mode": "niveau", "moment": "wave"},
+    {"id": "sombre", "accroche": "Même horde, version nuit.", "texte": "Le jeu suit le thème de ton téléphone : clair le jour, sombre la nuit.", "mode": "niveau", "moment": "power", "theme": "dark"},
+    {"id": "palissade", "accroche": "Elle tient. Elle tient…", "texte": "Quand la palissade faiblit, tu répares ou tu recrutes ? Le bon choix change tout.", "mode": "niveau_dur", "moment": "wave"}
+  ],
+  "fins_de_texte": [
+    "Palissade, bientôt sur iPhone.",
+    "Palissade arrive bientôt sur iPhone.",
+    "Bientôt sur iPhone : Palissade."
+  ]
+}

@@ -1,0 +1,43 @@
+name: Publication du jour
+on:
+  schedule:
+    - cron: '30 17 * * *'   # 18 h 30 à Paris (hiver)
+  workflow_dispatch:
+    inputs:
+      jour:
+        description: 'Jour (AAAA-MM-JJ), vide = aujourd’hui'
+        required: false
+      publier:
+        description: 'Publier sur les réseaux (sinon vidéo seule)'
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: publication
+  cancel-in-progress: false
+jobs:
+  video:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Outils (Playwright, ffmpeg, police)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-inter >/dev/null
+          pip install -q playwright==1.49.1 pillow==11.0.0
+          python -m playwright install --with-deps chromium >/dev/null
+      - name: Filmer et monter
+        env:
+          JOUR: ${{ inputs.jour }}
+        run: ./quotidien.sh "${JOUR:-$(TZ=Europe/Paris date +%F)}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: publication
+          path: sortie/
+          retention-days: 14
