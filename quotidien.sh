@@ -10,7 +10,7 @@ python3 plan.py "$jour" > "$out/plan.json"
 lire() { python3 -c "import json,sys; print(json.load(open('$out/plan.json'))['$1'])"; }
 mode=$(lire mode); theme=$(lire theme); moment=$(lire moment); accroche=$(lire accroche)
 tmp=$(mktemp -d)
-( cd "$tmp" && python3 "$OLDPWD/video/filmer.py" "$SITE" partie "$mode" 50 "$theme" )
+( cd "$tmp" && python3 "$OLDPWD/video/filmer.py" "$SITE" partie "$mode" 70 "$theme" )
 debut=$(python3 video/moment.py "$tmp/partie/info.json" "$moment" 15)
 FIN="$(lire fin)" bash video/monter.sh "$tmp/partie" "$debut" 15 "$theme" "$out/video.mp4" "$accroche"
 ffmpeg -loglevel error -y -ss 4 -i "$out/video.mp4" -frames:v 1 -q:v 3 "$out/couverture.jpg"

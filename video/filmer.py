@@ -6,7 +6,7 @@ URL, NAME, MODE, SECONDS, SCHEME = sys.argv[1], sys.argv[2], sys.argv[3], float(
 # Les images vont dans le dossier courant (prévoir un dossier temporaire : plusieurs milliers de JPEG).
 OUT = os.path.join(os.getcwd(), NAME); os.makedirs(OUT, exist_ok=True)
 # Atelier modeste : la horde doit vraiment approcher de la palissade pour que la vidéo ait du suspense.
-ATELIER = json.loads(os.environ.get("ATELIER", '{"bourse":6,"palissade":8,"frondes":5,"butin":4,"recrues":1}'))
+ATELIER = json.loads(os.environ.get("ATELIER", '{"bourse":10,"palissade":12,"frondes":10,"butin":9,"recrues":2}'))
 SAVE = json.dumps({"version":1,"stones":0,"workshop":ATELIER,
   "unlocked":10,"best":{},"stars":{},"runs":40,"survival":0,"tips":["tap","buy","merge","power","drag"],"daily":{"day":"2099-01-01","streak":1}})
 AUTO = """
@@ -20,7 +20,7 @@ AUTO = """
       if (now() - window.__choiceAt > 1.2) { document.querySelector('.choice').click(); window.__choiceAt = 0; } return; }
     // un vrai joueur : achats réguliers, éboulis quand la horde est proche
     const near = b.enemies.filter(e => e.y > b.wallY * 0.45).length;
-    if (b.powerReady && near > (window.__powerNear || 14)) { b.usePower(); log.push({t: now(), type: 'power', near}); }
+    if (b.powerReady && near > (window.__powerNear || 10)) { b.usePower(); log.push({t: now(), type: 'power', near}); }
     const opts = ['frondeur','baliste','mortier','degats','cadence'].filter(k => b.canBuy(k)).sort((x,y)=>b.price(x)-b.price(y));
     if (opts.length && Math.random() < 0.35) b.buy(opts[0]);
     if (b.wall.hp < b.wall.max * 0.35 && b.canBuy('reparer')) b.buy('reparer');
