@@ -13,8 +13,8 @@
   "sujets": [
     {
       "id": "eboulis",
-      "accroche": "Un seul éboulis. Choisis bien.",
-      "texte": "La horde déborde, ta jauge est pleine… tu le lâches maintenant ou tu attends ?",
+      "accroche": "L'éboulis est prêt. Maintenant ?",
+      "texte": "La jauge se remplit pendant la partie : tu lâches l'éboulis tout de suite, ou tu attends que la horde soit collée à la palissade ?",
       "mode": "niveau",
       "moment": "power"
     },
@@ -35,7 +35,7 @@
     {
       "id": "fusion",
       "accroche": "3 soldats → 1 bien plus fort",
-      "texte": "Trois soldats identiques dans un couloir fusionnent en un seul, deux fois plus rapide. Tu fusionnes ou tu remplis les couloirs ?",
+      "texte": "Trois soldats identiques dans un couloir fusionnent en un seul : plus de dégâts, tir plus rapide. Tu fusionnes ou tu remplis les couloirs ?",
       "mode": "niveau",
       "moment": "merge"
     },

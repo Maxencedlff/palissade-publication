@@ -22,7 +22,7 @@ else:
 boxes = [d.textbbox((0, 0), line, font=font) for line in lines]
 lh = max(b[3] - b[1] for b in boxes); gap = 18
 w = max(b[2] - b[0] for b in boxes); h = lh * len(lines) + gap * (len(lines) - 1)
-x0, y0 = (1080 - w) // 2, 560
+x0, y0 = (1080 - w) // 2, int(__import__('os').environ.get('HAUT', 330))
 d.rounded_rectangle((x0 - 44, y0 - 34, x0 + w + 44, y0 + h + 38), radius=min(56, (h + 72) // 2), fill=bg)
 for i, (line, b) in enumerate(zip(lines, boxes)):
     lw = b[2] - b[0]
